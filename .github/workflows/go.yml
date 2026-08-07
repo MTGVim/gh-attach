@@ -124,9 +124,8 @@ jobs:
         uses: vladopajic/go-test-coverage/action/source@v2
         with:
           profile: cover.out
-          # Badge push: main runs only. On PRs the token is empty so the
-          # action runs in read-only mode and no push is attempted.
-          git-token: ${{ github.ref_name == 'main' && secrets.GITHUB_TOKEN || '' }}
+          # Badge push: upstream main only. Forks and PRs run read-only.
+          git-token: ${{ github.repository == 'enthus-appdev/gh-attach' && github.ref_name == 'main' && secrets.GITHUB_TOKEN || '' }}
           git-branch: badges
           # Write main.breakdown only on main runs so PRs can use it as a diff baseline.
           breakdown-file-name: ${{ github.ref_name == 'main' && 'main.breakdown' || '' }}
