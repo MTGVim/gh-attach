@@ -112,7 +112,7 @@ jobs:
       - name: Download main.breakdown baseline
         id: download-main-breakdown
         if: github.event_name == 'pull_request'
-        uses: dawidd6/action-download-artifact@v21
+        uses: dawidd6/action-download-artifact@v27
         with:
           branch: main
           workflow_conclusion: success
@@ -150,7 +150,7 @@ jobs:
       actions: read        # download the code-coverage artifact from the test job
       pull-requests: write # post the per-PR coverage diff comment
     steps:
-      - uses: fgrosse/go-coverage-report@v1.3.1
+      - uses: fgrosse/go-coverage-report@v1.5.0
         with:
           coverage-artifact-name: code-coverage
           coverage-file-name: cover.out
