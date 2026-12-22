@@ -1,5 +1,14 @@
 # gh-attach
 
+> [!IMPORTANT]
+> **This fork is archived.** Use the built-in `--attach` flag in [GitHub CLI 2.99.0](https://github.com/cli/cli/releases/tag/v2.99.0) or later. It uploads images and videos when you create, edit or comment on a pull request or issue:
+>
+> ```bash
+> gh pr comment 123 --body "After the fix" --attach after.png
+> ```
+>
+> See [Attaching files with GitHub CLI](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli). Existing releases stay available. Images uploaded with this extension live under `refs/uploads/issues/<N>` in each repository, so do not delete those refs. The original project is [enthus-appdev/gh-attach](https://github.com/enthus-appdev/gh-attach).
+
 [![Go](https://github.com/enthus-appdev/gh-attach/actions/workflows/go.yml/badge.svg)](https://github.com/enthus-appdev/gh-attach/actions/workflows/go.yml)
 [![Coverage](https://github.com/enthus-appdev/gh-attach/raw/badges/.badges/main/coverage.svg)](https://github.com/enthus-appdev/gh-attach/actions/workflows/go.yml)
 
